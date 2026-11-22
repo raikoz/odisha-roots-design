@@ -1,6 +1,8 @@
+import React, { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PatternBanner } from "../components/PatternBanner";
 import { CalendarDays, MapPin, Sparkles, Users, Award, ExternalLink, ArrowRight, CheckCircle2 } from "lucide-react";
+import { EventRegistrationModal } from "../components/EventRegistrationModal";
 
 export const Route = createFileRoute("/activities/convention")({
   head: () => ({
@@ -50,6 +52,8 @@ const tracks = [
 ];
 
 function ConventionPage() {
+  const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
+
   return (
     <div className="bg-[#F6F1E7] text-[#141A24]">
       {/* Hero Banner */}
@@ -96,19 +100,26 @@ function ConventionPage() {
             </div>
 
             <div className="pt-4 flex flex-wrap gap-4">
+              <button
+                type="button"
+                onClick={() => setIsRegisterModalOpen(true)}
+                className="btn-gold text-xs sm:text-sm cursor-pointer shadow-lg"
+              >
+                Quick Register / RSVP <ArrowRight size={16} />
+              </button>
               <a
                 href="https://osa2026.osaconventions.org/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn-gold text-xs sm:text-sm"
+                className="px-5 py-3 border border-white text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-[#B31842] transition-colors flex items-center gap-1.5"
               >
-                Register Online on Convention Site <ExternalLink size={16} />
+                Convention Portal <ExternalLink size={16} />
               </a>
               <Link
                 to="/activities/convention/past"
-                className="px-5 py-3 border border-white text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-[#B31842] transition-colors"
+                className="px-5 py-3 border border-white/60 text-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-[#B31842] transition-colors"
               >
-                View Past 56 Conventions
+                Past Conventions
               </Link>
             </div>
           </div>
@@ -175,6 +186,15 @@ function ConventionPage() {
           </Link>
         </div>
       </div>
+
+      <EventRegistrationModal
+        isOpen={isRegisterModalOpen}
+        onClose={() => setIsRegisterModalOpen(false)}
+        eventTitle="57th OSA Annual Convention 2026 (Milana Taranga)"
+        eventDate="July 2 - 4, 2026"
+        eventLocation="Minneapolis Convention Center, Minnesota"
+        eventType="in-person"
+      />
     </div>
   );
 }

@@ -94,6 +94,13 @@ export const Header: React.FC = () => {
               {activeDropdown === "members" && (
                 <div className="absolute top-full left-0 w-64 bg-white border border-[#D1C5B4] rounded-xl shadow-2xl py-2 z-50">
                   <Link
+                    to="/members/search"
+                    className="block px-4 py-2 text-xs font-display font-semibold uppercase hover:bg-[#F6F1E7] hover:text-[#B31842] flex items-center justify-between text-[#B31842]"
+                  >
+                    <span>Member Directory Search</span>
+                    <span className="text-[10px] bg-[#ECA445] text-[#093060] px-1.5 py-0.5 rounded font-black">Search</span>
+                  </Link>
+                  <Link
                     to="/members/benefits"
                     className="block px-4 py-2 text-xs font-display font-semibold uppercase hover:bg-[#F6F1E7] hover:text-[#B31842]"
                   >
@@ -287,6 +294,9 @@ export const Header: React.FC = () => {
           <div className="space-y-2">
             <p className="font-display text-xs font-bold uppercase text-[#093060] tracking-widest">Members & Community</p>
             <div className="pl-3 space-y-2 border-l-2 border-[#093060]">
+              <Link to="/members/search" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-bold text-[#B31842]">
+                Member Directory Search 🔍
+              </Link>
               <Link to="/members/benefits" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold">Member Benefits</Link>
               <Link to="/about/member-rights" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold">Member Rights & Privileges</Link>
               <Link to="/chapters" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold">Regional Chapters</Link>

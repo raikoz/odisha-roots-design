@@ -1,57 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Oriya:wght@400;600;700;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Outfit:wght@100..900&family=Noto+Sans+Oriya:wght@400;600;700;900&display=swap');
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
-/* Brand Typography: Mavora Sans */
-@font-face {
-  font-family: "Mavora Sans";
-  src: url("/fonts/mavorasans-normalregular.ttf") format("truetype");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Mavora Sans";
-  src: url("/fonts/mavorasans-normalsemibold.ttf") format("truetype");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Mavora Sans";
-  src: url("/fonts/mavorasans-normalbold.ttf") format("truetype");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Mavora Sans";
-  src: url("/fonts/mavorasans-normalextrabold.ttf") format("truetype");
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Mavora Sans";
-  src: url("/fonts/mavorasans-normalblack.ttf") format("truetype");
-  font-weight: 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-/* Secondary Typography: Naru Sans */
-@font-face {
-  font-family: "Naru Sans";
-  src: url("/fonts/Naru Sans Demo.ttf") format("truetype");
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
 @theme inline {
-  --font-sans: "Naru Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Mavora Sans", sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-odia: "Noto Sans Oriya", sans-serif;
 
   --color-background: var(--background);
@@ -129,15 +83,26 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+  letter-spacing: -0.011em;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
 }
 
 .font-display {
   font-family: var(--font-display);
+  letter-spacing: -0.015em;
 }
 
 .font-odia {
   font-family: var(--font-odia);
+  letter-spacing: 0.01em;
+}
+
+/* Accessible, easily legible uppercase tracking */
+.uppercase {
+  letter-spacing: 0.04em;
 }
 
 /* Minimalist / Brutalist Architectural Components */
@@ -145,7 +110,7 @@ body {
   font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 

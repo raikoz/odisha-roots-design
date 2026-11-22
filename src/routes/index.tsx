@@ -1,3 +1,4 @@
+import React, { useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
@@ -13,6 +14,7 @@ import {
 } from "lucide-react";
 import { PatternBanner } from "../components/PatternBanner";
 import { ExecutiveCard, ExecutiveMember } from "../components/ExecutiveCard";
+import { EventRegistrationModal } from "../components/EventRegistrationModal";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -105,6 +107,36 @@ const pillars = [
 ];
 
 function HomePage() {
+  const [registrationModal, setRegistrationModal] = useState<{
+    isOpen: boolean;
+    eventTitle: string;
+    eventDate?: string;
+    eventLocation?: string;
+    eventType?: "online" | "in-person";
+  }>({
+    isOpen: false,
+    eventTitle: "",
+  });
+
+  const openRegistration = (
+    eventTitle: string,
+    eventDate?: string,
+    eventLocation?: string,
+    eventType: "online" | "in-person" = "online"
+  ) => {
+    setRegistrationModal({
+      isOpen: true,
+      eventTitle,
+      eventDate,
+      eventLocation,
+      eventType,
+    });
+  };
+
+  const closeRegistration = () => {
+    setRegistrationModal((prev) => ({ ...prev, isOpen: false }));
+  };
+
   return (
     <div className="bg-[#F6F1E7] text-[#141A24]">
       {/* 1. HERO SECTION */}
@@ -214,19 +246,33 @@ function HomePage() {
               </div>
 
               <div className="pt-4 flex flex-wrap gap-4">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openRegistration(
+                      "57th OSA Annual Convention 2026 (Milana Taranga)",
+                      "July 2–4, 2026",
+                      "Minneapolis, Minnesota",
+                      "in-person"
+                    )
+                  }
+                  className="btn-gold text-xs sm:text-sm rounded-lg cursor-pointer shadow-lg"
+                >
+                  Quick Register for Convention <ArrowRight size={16} />
+                </button>
                 <a
                   href="https://osa2026.osaconventions.org/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-gold text-xs sm:text-sm rounded-lg"
+                  className="px-5 py-3 border border-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-[#B31842] rounded-lg transition-colors flex items-center gap-1.5"
                 >
-                  Register on Convention Portal <ArrowRight size={16} />
+                  Convention Portal <ExternalLink size={14} />
                 </a>
                 <Link
                   to="/activities/convention/past"
-                  className="px-5 py-3 border border-white font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-[#B31842] rounded-lg transition-colors"
+                  className="px-5 py-3 border border-white/60 font-display text-xs sm:text-sm font-bold uppercase tracking-wider hover:bg-white hover:text-[#B31842] rounded-lg transition-colors"
                 >
-                  Explore Convention History
+                  Convention History
                 </Link>
               </div>
             </div>
@@ -299,14 +345,20 @@ function HomePage() {
               </div>
 
               <div className="p-6 pt-0 border-t border-[#F6F1E7]">
-                <a
-                  href="https://www.odishasociety.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 bg-[#093060] text-white hover:bg-[#B31842] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openRegistration(
+                      "OSA AI Club - Bi-Weekly Virtual Meetup",
+                      "Saturdays · 12:00 PM EST / 9:00 AM PST",
+                      "Virtual (Online Zoom)",
+                      "online"
+                    )
+                  }
+                  className="w-full py-2.5 px-4 bg-[#093060] text-white hover:bg-[#B31842] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  Join Virtual Meetup <ExternalLink size={13} />
-                </a>
+                  Register for AI Club <ArrowRight size={13} />
+                </button>
               </div>
             </div>
 
@@ -342,14 +394,20 @@ function HomePage() {
               </div>
 
               <div className="p-6 pt-0 border-t border-[#F6F1E7]">
-                <a
-                  href="https://www.odishasociety.org/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full py-2.5 px-4 bg-[#B31842] text-white hover:bg-[#901334] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                <button
+                  type="button"
+                  onClick={() =>
+                    openRegistration(
+                      "Season 1 : Session 6 - Odia Literature & Culture Masterclass",
+                      "May 9, 2026 · 12:00 PM EST",
+                      "Virtual (Online Webinar)",
+                      "online"
+                    )
+                  }
+                  className="w-full py-2.5 px-4 bg-[#B31842] text-white hover:bg-[#901334] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  Register for Session <ExternalLink size={13} />
-                </a>
+                  Register for Session 6 <ArrowRight size={13} />
+                </button>
               </div>
             </div>
 
@@ -384,12 +442,26 @@ function HomePage() {
                 </div>
               </div>
 
-              <div className="p-6 pt-0 border-t border-white/10">
+              <div className="p-6 pt-0 border-t border-white/10 flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    openRegistration(
+                      "Regional Chapter Celebrations & Utkal Divas",
+                      "Seasonal 2026 Celebrations",
+                      "Local Chapters Across USA & Canada",
+                      "in-person"
+                    )
+                  }
+                  className="flex-1 py-2.5 px-3 bg-white text-[#141A24] hover:bg-[#ECA445] hover:text-[#093060] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                  Register RSVP <ArrowRight size={13} />
+                </button>
                 <Link
                   to="/chapters"
-                  className="w-full py-2.5 px-4 bg-white text-[#141A24] hover:bg-[#ECA445] hover:text-[#093060] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5"
+                  className="py-2.5 px-3 border border-white/40 text-white hover:bg-white/10 font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors"
                 >
-                  Find Local Chapter <ArrowRight size={13} />
+                  Chapters
                 </Link>
               </div>
             </div>
@@ -668,6 +740,16 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* Universal Event Registration Pop-up Modal */}
+      <EventRegistrationModal
+        isOpen={registrationModal.isOpen}
+        onClose={closeRegistration}
+        eventTitle={registrationModal.eventTitle}
+        eventDate={registrationModal.eventDate}
+        eventLocation={registrationModal.eventLocation}
+        eventType={registrationModal.eventType}
+      />
     </div>
   );
 }

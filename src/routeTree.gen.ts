@@ -28,6 +28,7 @@ import { Route as AboutVisionMissionRouteImport } from './routes/about.vision-mi
 import { Route as ActivitiesAwardsRouteImport } from './routes/activities.awards'
 import { Route as ActivitiesConventionRouteImport } from './routes/activities.convention'
 import { Route as MembersBenefitsRouteImport } from './routes/members.benefits'
+import { Route as MembersSearchRouteImport } from './routes/members.search'
 import { Route as PublicationsUrmiRouteImport } from './routes/publications.urmi'
 import { Route as PublicationsUtkarsaRouteImport } from './routes/publications.utkarsa'
 import { Route as ActivitiesConventionPastRouteImport } from './routes/activities.convention.past'
@@ -127,6 +128,11 @@ const MembersBenefitsRoute = MembersBenefitsRouteImport.update({
   path: '/members/benefits',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MembersSearchRoute = MembersSearchRouteImport.update({
+  id: '/members/search',
+  path: '/members/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PublicationsUrmiRoute = PublicationsUrmiRouteImport.update({
   id: '/publications/urmi',
   path: '/publications/urmi',
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/activities/awards': typeof ActivitiesAwardsRoute
   '/activities/convention': typeof ActivitiesConventionRouteWithChildren
   '/members/benefits': typeof MembersBenefitsRoute
+  '/members/search': typeof MembersSearchRoute
   '/publications/urmi': typeof PublicationsUrmiRoute
   '/publications/utkarsa': typeof PublicationsUtkarsaRoute
   '/activities/convention/past': typeof ActivitiesConventionPastRoute
@@ -188,6 +195,7 @@ export interface FileRoutesByTo {
   '/activities/awards': typeof ActivitiesAwardsRoute
   '/activities/convention': typeof ActivitiesConventionRouteWithChildren
   '/members/benefits': typeof MembersBenefitsRoute
+  '/members/search': typeof MembersSearchRoute
   '/publications/urmi': typeof PublicationsUrmiRoute
   '/publications/utkarsa': typeof PublicationsUtkarsaRoute
   '/activities/convention/past': typeof ActivitiesConventionPastRoute
@@ -213,6 +221,7 @@ export interface FileRoutesById {
   '/activities/awards': typeof ActivitiesAwardsRoute
   '/activities/convention': typeof ActivitiesConventionRouteWithChildren
   '/members/benefits': typeof MembersBenefitsRoute
+  '/members/search': typeof MembersSearchRoute
   '/publications/urmi': typeof PublicationsUrmiRoute
   '/publications/utkarsa': typeof PublicationsUtkarsaRoute
   '/activities/convention/past': typeof ActivitiesConventionPastRoute
@@ -239,6 +248,7 @@ export interface FileRouteTypes {
     | '/activities/awards'
     | '/activities/convention'
     | '/members/benefits'
+    | '/members/search'
     | '/publications/urmi'
     | '/publications/utkarsa'
     | '/activities/convention/past'
@@ -263,6 +273,7 @@ export interface FileRouteTypes {
     | '/activities/awards'
     | '/activities/convention'
     | '/members/benefits'
+    | '/members/search'
     | '/publications/urmi'
     | '/publications/utkarsa'
     | '/activities/convention/past'
@@ -287,6 +298,7 @@ export interface FileRouteTypes {
     | '/activities/awards'
     | '/activities/convention'
     | '/members/benefits'
+    | '/members/search'
     | '/publications/urmi'
     | '/publications/utkarsa'
     | '/activities/convention/past'
@@ -312,6 +324,7 @@ export interface RootRouteChildren {
   ActivitiesAwardsRoute: typeof ActivitiesAwardsRoute
   ActivitiesConventionRoute: typeof ActivitiesConventionRouteWithChildren
   MembersBenefitsRoute: typeof MembersBenefitsRoute
+  MembersSearchRoute: typeof MembersSearchRoute
   PublicationsUrmiRoute: typeof PublicationsUrmiRoute
   PublicationsUtkarsaRoute: typeof PublicationsUtkarsaRoute
 }
@@ -451,6 +464,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MembersBenefitsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/members/search': {
+      id: '/members/search'
+      path: '/members/search'
+      fullPath: '/members/search'
+      preLoaderRoute: typeof MembersSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/publications/urmi': {
       id: '/publications/urmi'
       path: '/publications/urmi'
@@ -506,6 +526,7 @@ const rootRouteChildren: RootRouteChildren = {
   ActivitiesAwardsRoute: ActivitiesAwardsRoute,
   ActivitiesConventionRoute: ActivitiesConventionRouteWithChildren,
   MembersBenefitsRoute: MembersBenefitsRoute,
+  MembersSearchRoute: MembersSearchRoute,
   PublicationsUrmiRoute: PublicationsUrmiRoute,
   PublicationsUtkarsaRoute: PublicationsUtkarsaRoute,
 }
