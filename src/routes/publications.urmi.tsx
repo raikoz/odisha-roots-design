@@ -1,11 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { PatternBanner } from "../components/PatternBanner";
-import { BookOpen, Download, Send, Calendar, CheckCircle2 } from "lucide-react";
+import { BookOpen, Download, Send, Sparkles } from "lucide-react";
 
 export const Route = createFileRoute("/publications/urmi")({
   head: () => ({
     meta: [
-      { title: "Urmi  -  Annual Souvenir | The Odisha Society of the Americas" },
+      { title: "Urmi - Annual Souvenir | The Odisha Society of the Americas" },
       {
         name: "description",
         content:
@@ -17,11 +17,46 @@ export const Route = createFileRoute("/publications/urmi")({
 });
 
 const recentEditions = [
-  { year: 2025, title: "Urmi 2025: Dallas Conclave Edition", theme: "Ananya Odisha", editor: "Dr. Bijayalaxmi Mohanty" },
-  { year: 2024, title: "Urmi 2024: Charlotte Conclave Edition", theme: "Tarangini", editor: "Prasant Rath" },
-  { year: 2023, title: "Urmi 2023: Atlantic City Edition", theme: "Parampara O Pragati", editor: "Dr. Sanatan Swain" },
-  { year: 2022, title: "Urmi 2022: Chicago Conclave Edition", theme: "Pravasi Chetana", editor: "Sunanda Mishra" },
-  { year: 2019, title: "Urmi 2019: Golden Jubilee Commemorative Volume", theme: "Fifty Years of OSA", editor: "Special Editorial Council" },
+  {
+    year: 2025,
+    title: "Urmi 2025: Dallas Conclave Edition",
+    theme: "Ananya Odisha",
+    editor: "Dr. Bijayalaxmi Mohanty",
+    summary: "Celebrating the timeless spirit of Odisha's temple architecture, contemporary diaspora stories, and youth reflections.",
+    gradient: "from-[#B31842] via-[#881337] to-[#D97706]",
+  },
+  {
+    year: 2024,
+    title: "Urmi 2024: Charlotte Conclave Edition",
+    theme: "Tarangini",
+    editor: "Prasant Rath",
+    summary: "Ripples of heritage across generations — featuring Odia poetry, classical music retrospectives, and community chronicles.",
+    gradient: "from-[#093060] via-[#1E3A8A] to-[#0D9488]",
+  },
+  {
+    year: 2023,
+    title: "Urmi 2023: Atlantic City Edition",
+    theme: "Parampara O Pragati",
+    editor: "Dr. Sanatan Swain",
+    summary: "Bridging ancestral traditions with scientific, literary, and entrepreneurial progress across North America.",
+    gradient: "from-[#7E5836] via-[#92400E] to-[#B31842]",
+  },
+  {
+    year: 2022,
+    title: "Urmi 2022: Chicago Conclave Edition",
+    theme: "Pravasi Chetana",
+    editor: "Sunanda Mishra",
+    summary: "Voices of resilience, diaspora identity, and cultural continuity documented by authors from 15+ OSA chapters.",
+    gradient: "from-[#141A24] via-[#093060] to-[#B31842]",
+  },
+  {
+    year: 2019,
+    title: "Urmi 2019: Golden Jubilee Volume",
+    theme: "Fifty Years of OSA",
+    editor: "Special Editorial Council",
+    summary: "Landmark commemorative anthology chronicling 50 years of OSA conventions, founders' memoirs, and archival photographs.",
+    gradient: "from-[#991B1B] via-[#B31842] to-[#ECA445]",
+  },
 ];
 
 function UrmiPage() {
@@ -35,7 +70,7 @@ function UrmiPage() {
               Flagship Annual Cultural Souvenir
             </span>
             <p className="font-odia text-3xl md:text-4xl text-[#ECA445]">
-              ଉର୍ମି  -  ବାର୍ଷିକ ସାହିତ୍ୟ ସ୍ମରଣିକା
+              ଉର୍ମି - ବାର୍ଷିକ ସାହିତ୍ୟ ସ୍ମରଣିକା
             </p>
             <h1 className="font-display text-5xl sm:text-7xl font-black uppercase tracking-tight leading-none">
               Urmi Souvenir
@@ -51,54 +86,76 @@ function UrmiPage() {
 
       {/* Main Content */}
       <div className="mx-auto max-w-[1480px] px-5 py-16 md:px-10 lg:py-20">
-        <div className="grid lg:grid-cols-[1.8fr_1fr] gap-12 items-start">
+        <div className="grid lg:grid-cols-[2fr_1fr] gap-12 items-start">
           <div className="space-y-12">
             <div>
-              <div className="border-b-2 border-[#141A24] pb-4 mb-6">
+              <div className="border-b border-[#D1C5B4] pb-4 mb-8">
                 <h2 className="font-display text-3xl font-bold uppercase text-[#141A24]">
                   Recent Urmi Volumes
                 </h2>
-                <p className="text-sm text-[#6D737A]">
+                <p className="text-sm text-[#6D737A] mt-1">
                   Deluxe editions distributed to all Permanent Life Members.
                 </p>
               </div>
 
-              <div className="space-y-4">
+              <div className="grid md:grid-cols-2 gap-6">
                 {recentEditions.map((e) => (
-                  <div
+                  <article
                     key={e.year}
-                    className="bg-white border-2 border-[#D1C5B4] p-6 hover:border-[#B31842] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                    className="bg-white border border-[#D1C5B4] rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:border-[#B31842] transition-all duration-300 flex flex-col justify-between group"
                   >
                     <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="font-display font-black text-xs px-2 py-0.5 bg-[#B31842] text-white">
-                          {e.year}
-                        </span>
-                        <span className="text-xs font-display uppercase font-bold text-[#093060]">
-                          Theme: {e.theme}
-                        </span>
+                      {/* Creative Gradient Thumbnail with White Thick Typography */}
+                      <div
+                        className={`relative aspect-[16/10] bg-gradient-to-br ${e.gradient} p-6 flex flex-col justify-between overflow-hidden`}
+                      >
+                        <div className="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-white/10 blur-xl pointer-events-none" />
+                        <div className="absolute -left-6 -bottom-10 w-32 h-32 rounded-full bg-black/15 pointer-events-none" />
+
+                        <div className="relative z-10 flex items-center justify-between gap-2">
+                          <span className="px-3 py-1 rounded-md bg-white/20 backdrop-blur-sm text-white font-display text-xs font-black uppercase tracking-wider border border-white/30">
+                            Urmi {e.year}
+                          </span>
+                          <Sparkles size={18} className="text-[#ECA445]" />
+                        </div>
+
+                        <div className="relative z-10 space-y-1.5">
+                          <p className="font-display text-[11px] font-bold uppercase tracking-widest text-[#ECA445]">
+                            Theme: {e.theme}
+                          </p>
+                          <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-white leading-tight">
+                            {e.title}
+                          </h3>
+                          <p className="font-sans text-xs font-semibold text-white/95 line-clamp-2 leading-relaxed">
+                            {e.summary}
+                          </p>
+                        </div>
                       </div>
-                      <h3 className="font-display text-xl font-bold uppercase text-[#141A24]">
-                        {e.title}
-                      </h3>
-                      <p className="text-xs text-[#6D737A] mt-1">Editor: {e.editor}</p>
+
+                      <div className="p-5 space-y-2">
+                        <p className="text-xs font-display font-bold uppercase tracking-wider text-[#6D737A]">
+                          Chief Editor: <span className="text-[#141A24]">{e.editor}</span>
+                        </p>
+                      </div>
                     </div>
 
-                    <a
-                      href="https://www.odishasociety.org/souvenirs/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="btn-outline-blue text-xs whitespace-nowrap bg-white/70 hover:bg-[#093060] hover:text-white hover:border-[#093060] transition-all duration-200"
-                    >
-                      Digital Archive <Download size={14} />
-                    </a>
-                  </div>
+                    <div className="px-5 pb-5 pt-2">
+                      <a
+                        href="https://www.odishasociety.org/souvenirs/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-outline-blue w-full text-xs justify-center"
+                      >
+                        Digital Archive <Download size={14} />
+                      </a>
+                    </div>
+                  </article>
                 ))}
               </div>
             </div>
 
             {/* Submission Guidelines */}
-            <div className="bg-white border-2 border-[#141A24] p-8 space-y-4 shadow-sm">
+            <div className="bg-white border border-[#D1C5B4] rounded-2xl p-8 space-y-4 shadow-sm">
               <h3 className="font-display text-2xl font-bold uppercase text-[#B31842]">
                 Call for Submissions: Urmi 2026 (Minneapolis)
               </h3>
@@ -123,16 +180,16 @@ function UrmiPage() {
 
           {/* Sidebar */}
           <div className="space-y-6">
-            <div className="bg-[#B31842] text-white p-6 border-2 border-[#141A24] space-y-3">
+            <div className="bg-[#B31842] text-white p-7 rounded-2xl shadow-md space-y-3">
               <BookOpen size={28} className="text-[#ECA445]" />
               <h4 className="font-display text-lg font-bold uppercase">Preserving Our Mother Tongue</h4>
-              <p className="text-xs text-white/90 leading-relaxed font-sans">
+              <p className="text-xs text-white/95 leading-relaxed font-sans font-medium">
                 Urmi serves as the preeminent living archive of Odia literature composed outside India, documenting the evolution of diaspora identity over five decades.
               </p>
             </div>
 
-            <div className="bg-white border-2 border-[#141A24] p-6 space-y-3">
-              <h4 className="font-display text-sm font-bold uppercase text-[#093060] border-b pb-2">
+            <div className="bg-white border border-[#D1C5B4] rounded-2xl p-6 space-y-3 shadow-sm">
+              <h4 className="font-display text-sm font-bold uppercase text-[#093060] border-b border-[#D1C5B4]/60 pb-2">
                 Also Explore
               </h4>
               <Link to="/publications/utkarsa" className="block text-xs font-display uppercase font-bold text-[#B31842] hover:underline">

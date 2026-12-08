@@ -1,18 +1,32 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
-import { ChevronDown, Menu, X, Heart, Compass, Sparkles } from "lucide-react";
+import { ChevronDown, Menu, X, Heart, Compass, Sun, Moon } from "lucide-react";
 import { PatternBanner } from "./PatternBanner";
 
 export const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [isDark, setIsDark] = useState(false);
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"));
+  }, []);
+
+  const toggleTheme = () => {
+    const next = !isDark;
+    setIsDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try {
+      localStorage.setItem("osa-theme", next ? "dark" : "light");
+    } catch {}
+  };
 
   const toggleDropdown = (name: string) => {
     setActiveDropdown(activeDropdown === name ? null : name);
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-[#F6F1E7]/95 backdrop-blur-md border-b border-[#D1C5B4]/60">
+    <header className="sticky top-0 z-50 bg-[#F6F1E7]/95 backdrop-blur-md border-b border-[#D1C5B4]/60 transition-colors duration-200">
       {/* Main Navigation Bar */}
       <div className="mx-auto max-w-[1480px] px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
@@ -23,7 +37,7 @@ export const Header: React.FC = () => {
             aria-label="The Odisha Society of the Americas"
           >
             <img
-              src="/assets/osa_logo.png"
+              src={isDark ? "/assets/osa_logo_white.png" : "/assets/osa_logo.png"}
               alt="The Odisha Society of the Americas"
               className="h-[40px] md:h-[46px] w-auto object-contain select-none"
             />
@@ -205,11 +219,17 @@ export const Header: React.FC = () => {
                   >
                     Photo & Media Gallery
                   </Link>
+                  <Link
+                    to="/obituary"
+                    className="block px-4 py-2 text-xs font-display font-semibold uppercase hover:bg-[#F6F1E7] hover:text-[#B31842]"
+                  >
+                    In Memoriam / Obituary
+                  </Link>
                 </div>
               )}
             </div>
 
-            {/* 2-3 Icon buttons: Article II Vision & Donation */}
+            {/* Utility Icon buttons: Article II Vision, Donation & Dark Theme */}
             <div className="flex items-center gap-1 ml-2 pl-2 border-l border-[#D1C5B4]/60">
               <Link
                 to="/about/vision-mission"
@@ -227,6 +247,15 @@ export const Header: React.FC = () => {
               >
                 <Heart size={18} className="fill-[#B31842]" />
               </Link>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                className="p-2 text-[#141A24] hover:text-[#B31842] hover:bg-[#E2D2BB]/40 rounded-lg transition-colors flex items-center justify-center cursor-pointer"
+              >
+                {isDark ? <Sun size={18} className="text-[#ECA445]" /> : <Moon size={18} />}
+              </button>
             </div>
 
             {/* Secondary CTA: Become a Member */}
@@ -248,6 +277,15 @@ export const Header: React.FC = () => {
 
           {/* Mobile menu actions */}
           <div className="flex xl:hidden items-center gap-2">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              aria-label="Toggle Dark Theme"
+              className="p-2 text-[#141A24] hover:bg-[#E2D2BB]/30 rounded-lg cursor-pointer"
+            >
+              {isDark ? <Sun size={18} className="text-[#ECA445]" /> : <Moon size={18} />}
+            </button>
             <Link
               to="/donate"
               title="Donate"
@@ -321,6 +359,7 @@ export const Header: React.FC = () => {
               <Link to="/news" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold">News</Link>
               <Link to="/announcements" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold">Announcements</Link>
               <Link to="/gallery" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold">Gallery</Link>
+              <Link to="/obituary" onClick={() => setMobileMenuOpen(false)} className="block text-sm font-semibold">In Memoriam / Obituary</Link>
             </div>
           </div>
 

@@ -1,7 +1,6 @@
 import React from "react";
 import { Link } from "@tanstack/react-router";
 import { PatternBanner } from "./PatternBanner";
-import { FooterMemberSearch } from "./FooterMemberSearch";
 import { Heart, Mail, MapPin, Globe, ExternalLink } from "lucide-react";
 
 export const Footer: React.FC = () => {
@@ -15,9 +14,6 @@ export const Footer: React.FC = () => {
         height={24}
         className="border-b border-[#D1C5B4]/20"
       />
-
-      {/* Interactive Member Search in Footer (Directly fulfills user request modeled after attached UI) */}
-      <FooterMemberSearch />
 
       <div className="mx-auto max-w-[1480px] px-5 py-16 md:px-10 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.5fr_1fr_1fr_1.2fr]">
@@ -103,8 +99,8 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2.5 text-xs font-display uppercase tracking-wider">
               <li>
                 <Link to="/members/search" className="text-[#ECA445] hover:underline transition-colors flex items-center justify-between font-bold">
-                  <span>Member Search Directory</span>
-                  <span className="text-[10px] bg-[#ECA445] text-[#093060] px-1.5 py-0.2 rounded font-black">Find</span>
+                  <span>Member Directory & Details</span>
+                  <span className="text-[10px] bg-[#ECA445] text-[#093060] px-1.5 py-0.5 rounded font-black">Search</span>
                 </Link>
               </li>
               <li>
@@ -175,6 +171,11 @@ export const Footer: React.FC = () => {
                 <li>
                   <Link to="/gallery" className="hover:text-[#ECA445] transition-colors">
                     Cultural Photo Gallery
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/obituary" className="hover:text-[#ECA445] transition-colors">
+                    In Memoriam / Obituary
                   </Link>
                 </li>
               </ul>

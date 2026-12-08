@@ -11,13 +11,13 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AnnouncementsRouteImport } from './routes/announcements'
-import { Route as ChaptersRouteImport } from './routes/chapters'
 import { Route as ConstitutionRouteImport } from './routes/constitution'
 import { Route as DonateRouteImport } from './routes/donate'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as LeadershipProgramRouteImport } from './routes/leadership-program'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as NewsRouteImport } from './routes/news'
+import { Route as ObituaryRouteImport } from './routes/obituary'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ServicesRouteImport } from './routes/services'
 import { Route as AboutAdministrationRouteImport } from './routes/about.administration'
@@ -27,6 +27,9 @@ import { Route as AboutPolicyDocumentsRouteImport } from './routes/about.policy-
 import { Route as AboutVisionMissionRouteImport } from './routes/about.vision-mission'
 import { Route as ActivitiesAwardsRouteImport } from './routes/activities.awards'
 import { Route as ActivitiesConventionRouteImport } from './routes/activities.convention'
+import { Route as ChaptersIndexRouteImport } from './routes/chapters.index'
+import { Route as ChaptersSlugRouteImport } from './routes/chapters.$slug'
+import { Route as MembersMemberIdRouteImport } from './routes/members.$memberId'
 import { Route as MembersBenefitsRouteImport } from './routes/members.benefits'
 import { Route as MembersSearchRouteImport } from './routes/members.search'
 import { Route as PublicationsUrmiRouteImport } from './routes/publications.urmi'
@@ -41,11 +44,6 @@ const IndexRoute = IndexRouteImport.update({
 const AnnouncementsRoute = AnnouncementsRouteImport.update({
   id: '/announcements',
   path: '/announcements',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChaptersRoute = ChaptersRouteImport.update({
-  id: '/chapters',
-  path: '/chapters',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ConstitutionRoute = ConstitutionRouteImport.update({
@@ -76,6 +74,11 @@ const LoginRoute = LoginRouteImport.update({
 const NewsRoute = NewsRouteImport.update({
   id: '/news',
   path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ObituaryRoute = ObituaryRouteImport.update({
+  id: '/obituary',
+  path: '/obituary',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RegisterRoute = RegisterRouteImport.update({
@@ -123,6 +126,21 @@ const ActivitiesConventionRoute = ActivitiesConventionRouteImport.update({
   path: '/activities/convention',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ChaptersIndexRoute = ChaptersIndexRouteImport.update({
+  id: '/chapters/',
+  path: '/chapters/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChaptersSlugRoute = ChaptersSlugRouteImport.update({
+  id: '/chapters/$slug',
+  path: '/chapters/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MembersMemberIdRoute = MembersMemberIdRouteImport.update({
+  id: '/members/$memberId',
+  path: '/members/$memberId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MembersBenefitsRoute = MembersBenefitsRouteImport.update({
   id: '/members/benefits',
   path: '/members/benefits',
@@ -153,13 +171,13 @@ const ActivitiesConventionPastRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/announcements': typeof AnnouncementsRoute
-  '/chapters': typeof ChaptersRoute
   '/constitution': typeof ConstitutionRoute
   '/donate': typeof DonateRoute
   '/gallery': typeof GalleryRoute
   '/leadership-program': typeof LeadershipProgramRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
+  '/obituary': typeof ObituaryRoute
   '/register': typeof RegisterRoute
   '/services': typeof ServicesRoute
   '/about/administration': typeof AboutAdministrationRoute
@@ -169,22 +187,25 @@ export interface FileRoutesByFullPath {
   '/about/vision-mission': typeof AboutVisionMissionRoute
   '/activities/awards': typeof ActivitiesAwardsRoute
   '/activities/convention': typeof ActivitiesConventionRouteWithChildren
+  '/chapters/$slug': typeof ChaptersSlugRoute
+  '/members/$memberId': typeof MembersMemberIdRoute
   '/members/benefits': typeof MembersBenefitsRoute
   '/members/search': typeof MembersSearchRoute
   '/publications/urmi': typeof PublicationsUrmiRoute
   '/publications/utkarsa': typeof PublicationsUtkarsaRoute
+  '/chapters/': typeof ChaptersIndexRoute
   '/activities/convention/past': typeof ActivitiesConventionPastRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/announcements': typeof AnnouncementsRoute
-  '/chapters': typeof ChaptersRoute
   '/constitution': typeof ConstitutionRoute
   '/donate': typeof DonateRoute
   '/gallery': typeof GalleryRoute
   '/leadership-program': typeof LeadershipProgramRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
+  '/obituary': typeof ObituaryRoute
   '/register': typeof RegisterRoute
   '/services': typeof ServicesRoute
   '/about/administration': typeof AboutAdministrationRoute
@@ -194,23 +215,26 @@ export interface FileRoutesByTo {
   '/about/vision-mission': typeof AboutVisionMissionRoute
   '/activities/awards': typeof ActivitiesAwardsRoute
   '/activities/convention': typeof ActivitiesConventionRouteWithChildren
+  '/chapters/$slug': typeof ChaptersSlugRoute
+  '/members/$memberId': typeof MembersMemberIdRoute
   '/members/benefits': typeof MembersBenefitsRoute
   '/members/search': typeof MembersSearchRoute
   '/publications/urmi': typeof PublicationsUrmiRoute
   '/publications/utkarsa': typeof PublicationsUtkarsaRoute
+  '/chapters': typeof ChaptersIndexRoute
   '/activities/convention/past': typeof ActivitiesConventionPastRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/announcements': typeof AnnouncementsRoute
-  '/chapters': typeof ChaptersRoute
   '/constitution': typeof ConstitutionRoute
   '/donate': typeof DonateRoute
   '/gallery': typeof GalleryRoute
   '/leadership-program': typeof LeadershipProgramRoute
   '/login': typeof LoginRoute
   '/news': typeof NewsRoute
+  '/obituary': typeof ObituaryRoute
   '/register': typeof RegisterRoute
   '/services': typeof ServicesRoute
   '/about/administration': typeof AboutAdministrationRoute
@@ -220,10 +244,13 @@ export interface FileRoutesById {
   '/about/vision-mission': typeof AboutVisionMissionRoute
   '/activities/awards': typeof ActivitiesAwardsRoute
   '/activities/convention': typeof ActivitiesConventionRouteWithChildren
+  '/chapters/$slug': typeof ChaptersSlugRoute
+  '/members/$memberId': typeof MembersMemberIdRoute
   '/members/benefits': typeof MembersBenefitsRoute
   '/members/search': typeof MembersSearchRoute
   '/publications/urmi': typeof PublicationsUrmiRoute
   '/publications/utkarsa': typeof PublicationsUtkarsaRoute
+  '/chapters/': typeof ChaptersIndexRoute
   '/activities/convention/past': typeof ActivitiesConventionPastRoute
 }
 export interface FileRouteTypes {
@@ -231,13 +258,13 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/announcements'
-    | '/chapters'
     | '/constitution'
     | '/donate'
     | '/gallery'
     | '/leadership-program'
     | '/login'
     | '/news'
+    | '/obituary'
     | '/register'
     | '/services'
     | '/about/administration'
@@ -247,22 +274,25 @@ export interface FileRouteTypes {
     | '/about/vision-mission'
     | '/activities/awards'
     | '/activities/convention'
+    | '/chapters/$slug'
+    | '/members/$memberId'
     | '/members/benefits'
     | '/members/search'
     | '/publications/urmi'
     | '/publications/utkarsa'
+    | '/chapters/'
     | '/activities/convention/past'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/announcements'
-    | '/chapters'
     | '/constitution'
     | '/donate'
     | '/gallery'
     | '/leadership-program'
     | '/login'
     | '/news'
+    | '/obituary'
     | '/register'
     | '/services'
     | '/about/administration'
@@ -272,22 +302,25 @@ export interface FileRouteTypes {
     | '/about/vision-mission'
     | '/activities/awards'
     | '/activities/convention'
+    | '/chapters/$slug'
+    | '/members/$memberId'
     | '/members/benefits'
     | '/members/search'
     | '/publications/urmi'
     | '/publications/utkarsa'
+    | '/chapters'
     | '/activities/convention/past'
   id:
     | '__root__'
     | '/'
     | '/announcements'
-    | '/chapters'
     | '/constitution'
     | '/donate'
     | '/gallery'
     | '/leadership-program'
     | '/login'
     | '/news'
+    | '/obituary'
     | '/register'
     | '/services'
     | '/about/administration'
@@ -297,23 +330,26 @@ export interface FileRouteTypes {
     | '/about/vision-mission'
     | '/activities/awards'
     | '/activities/convention'
+    | '/chapters/$slug'
+    | '/members/$memberId'
     | '/members/benefits'
     | '/members/search'
     | '/publications/urmi'
     | '/publications/utkarsa'
+    | '/chapters/'
     | '/activities/convention/past'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AnnouncementsRoute: typeof AnnouncementsRoute
-  ChaptersRoute: typeof ChaptersRoute
   ConstitutionRoute: typeof ConstitutionRoute
   DonateRoute: typeof DonateRoute
   GalleryRoute: typeof GalleryRoute
   LeadershipProgramRoute: typeof LeadershipProgramRoute
   LoginRoute: typeof LoginRoute
   NewsRoute: typeof NewsRoute
+  ObituaryRoute: typeof ObituaryRoute
   RegisterRoute: typeof RegisterRoute
   ServicesRoute: typeof ServicesRoute
   AboutAdministrationRoute: typeof AboutAdministrationRoute
@@ -323,10 +359,13 @@ export interface RootRouteChildren {
   AboutVisionMissionRoute: typeof AboutVisionMissionRoute
   ActivitiesAwardsRoute: typeof ActivitiesAwardsRoute
   ActivitiesConventionRoute: typeof ActivitiesConventionRouteWithChildren
+  ChaptersSlugRoute: typeof ChaptersSlugRoute
+  MembersMemberIdRoute: typeof MembersMemberIdRoute
   MembersBenefitsRoute: typeof MembersBenefitsRoute
   MembersSearchRoute: typeof MembersSearchRoute
   PublicationsUrmiRoute: typeof PublicationsUrmiRoute
   PublicationsUtkarsaRoute: typeof PublicationsUtkarsaRoute
+  ChaptersIndexRoute: typeof ChaptersIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -343,13 +382,6 @@ declare module '@tanstack/react-router' {
       path: '/announcements'
       fullPath: '/announcements'
       preLoaderRoute: typeof AnnouncementsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/chapters': {
-      id: '/chapters'
-      path: '/chapters'
-      fullPath: '/chapters'
-      preLoaderRoute: typeof ChaptersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/constitution': {
@@ -392,6 +424,13 @@ declare module '@tanstack/react-router' {
       path: '/news'
       fullPath: '/news'
       preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/obituary': {
+      id: '/obituary'
+      path: '/obituary'
+      fullPath: '/obituary'
+      preLoaderRoute: typeof ObituaryRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/register': {
@@ -457,6 +496,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ActivitiesConventionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/chapters/': {
+      id: '/chapters/'
+      path: '/chapters'
+      fullPath: '/chapters/'
+      preLoaderRoute: typeof ChaptersIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chapters/$slug': {
+      id: '/chapters/$slug'
+      path: '/chapters/$slug'
+      fullPath: '/chapters/$slug'
+      preLoaderRoute: typeof ChaptersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/members/$memberId': {
+      id: '/members/$memberId'
+      path: '/members/$memberId'
+      fullPath: '/members/$memberId'
+      preLoaderRoute: typeof MembersMemberIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/members/benefits': {
       id: '/members/benefits'
       path: '/members/benefits'
@@ -509,13 +569,13 @@ const ActivitiesConventionRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AnnouncementsRoute: AnnouncementsRoute,
-  ChaptersRoute: ChaptersRoute,
   ConstitutionRoute: ConstitutionRoute,
   DonateRoute: DonateRoute,
   GalleryRoute: GalleryRoute,
   LeadershipProgramRoute: LeadershipProgramRoute,
   LoginRoute: LoginRoute,
   NewsRoute: NewsRoute,
+  ObituaryRoute: ObituaryRoute,
   RegisterRoute: RegisterRoute,
   ServicesRoute: ServicesRoute,
   AboutAdministrationRoute: AboutAdministrationRoute,
@@ -525,10 +585,13 @@ const rootRouteChildren: RootRouteChildren = {
   AboutVisionMissionRoute: AboutVisionMissionRoute,
   ActivitiesAwardsRoute: ActivitiesAwardsRoute,
   ActivitiesConventionRoute: ActivitiesConventionRouteWithChildren,
+  ChaptersSlugRoute: ChaptersSlugRoute,
+  MembersMemberIdRoute: MembersMemberIdRoute,
   MembersBenefitsRoute: MembersBenefitsRoute,
   MembersSearchRoute: MembersSearchRoute,
   PublicationsUrmiRoute: PublicationsUrmiRoute,
   PublicationsUtkarsaRoute: PublicationsUtkarsaRoute,
+  ChaptersIndexRoute: ChaptersIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

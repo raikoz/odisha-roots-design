@@ -107,12 +107,16 @@ const pillars = [
 ];
 
 function HomePage() {
+  const [eventFilter, setEventFilter] = useState<"all" | "online" | "in-person">("all");
   const [registrationModal, setRegistrationModal] = useState<{
     isOpen: boolean;
     eventTitle: string;
     eventDate?: string;
+    eventTime?: string;
     eventLocation?: string;
     eventType?: "online" | "in-person";
+    eventDesigner?: string;
+    eventImage?: string;
   }>({
     isOpen: false,
     eventTitle: "",
@@ -122,16 +126,71 @@ function HomePage() {
     eventTitle: string,
     eventDate?: string,
     eventLocation?: string,
-    eventType: "online" | "in-person" = "online"
+    eventType: "online" | "in-person" = "online",
+    eventTime?: string,
+    eventDesigner?: string,
+    eventImage?: string
   ) => {
     setRegistrationModal({
       isOpen: true,
       eventTitle,
       eventDate,
+      eventTime,
       eventLocation,
       eventType,
+      eventDesigner,
+      eventImage,
     });
   };
+
+  const upcomingEvents = [
+    {
+      id: "ai-club",
+      title: "OSA AI Club",
+      subtitle: "Bi-Weekly Tech & GenAI Forum",
+      date: "Saturdays (Bi-Weekly)",
+      time: "12:00 PM EST / 9:00 AM PST",
+      location: "Virtual (Zoom)",
+      type: "online" as const,
+      designer: "OSA Tech Committee",
+      badge: "Online Tech Club",
+      image: "/assets/events/event_ai_club.png",
+      desc: "Bi-weekly technical discussions on machine learning, generative models, and tech entrepreneurship with fellow Odia professionals across North America.",
+      ctaLabel: "Register for AI Club",
+    },
+    {
+      id: "session-6",
+      title: "Season 1 : Session 6",
+      subtitle: "Odia Literature & Cultural Dialogue",
+      date: "May 9, 2026",
+      time: "9 AM PST · 11 AM CST · 12 PM EST",
+      location: "Virtual (Online Webinar)",
+      type: "online" as const,
+      designer: "OSA Cultural Arts Desk",
+      badge: "Virtual Masterclass",
+      image: "/assets/events/event_season1_session6.png",
+      desc: "Keynote lecture and panel discussion featuring distinguished Odia authors and community scholars exploring cultural identity and literary heritage.",
+      ctaLabel: "Register for Session 6",
+    },
+    {
+      id: "chapter-utkal-divas",
+      title: "Chapter Celebrations & Utkal Divas",
+      subtitle: "Regional In-Person Gatherings",
+      date: "Spring & Summer 2026",
+      time: "Chapter Schedules Vary",
+      location: "15+ Chapters (USA & Canada)",
+      type: "in-person" as const,
+      designer: "OSA Regional Chapters",
+      badge: "In-Person / Offline",
+      image: "/assets/images/diaspora_fellowship.jpg",
+      desc: "Connect with your nearest local Odia chapter for regional Utkal Divas, Kumar Purnima, Saraswati Puja, and annual community picnics.",
+      ctaLabel: "Register RSVP",
+    },
+  ];
+
+  const filteredEvents = upcomingEvents.filter(
+    (ev) => eventFilter === "all" || ev.type === eventFilter
+  );
 
   const closeRegistration = () => {
     setRegistrationModal((prev) => ({ ...prev, isOpen: false }));
@@ -290,7 +349,7 @@ function HomePage() {
           </div>
         </div>
 
-        {/* Upcoming Events: Online & Offline Showcases */}
+        {/* Upcoming Events: Online & Offline Showcases with Filter & Standardized Thumbnails */}
         <div className="space-y-10">
           <div className="flex flex-col md:flex-row justify-between md:items-end gap-4 border-b border-[#D1C5B4] pb-5">
             <div>
@@ -299,172 +358,156 @@ function HomePage() {
                 Upcoming Events & Clubs
               </h3>
               <p className="font-sans text-sm text-[#6D737A] mt-1">
-                Explore virtual forums, cultural speaker masterclasses, and regional in-person celebrations.
+                Click any event thumbnail to register and receive confirmation details.
               </p>
             </div>
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#093060] text-white font-display text-[11px] font-bold uppercase rounded-md">
-                <Radio size={12} className="text-[#ECA445] animate-pulse" /> Virtual / Online
-              </span>
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#B31842] text-white font-display text-[11px] font-bold uppercase rounded-md">
-                <MapPin size={12} className="text-[#ECA445]" /> In-Person / Offline
-              </span>
+            {/* Online / Offline Event Filter */}
+            <div className="inline-flex flex-wrap items-center gap-2 bg-white border border-[#D1C5B4] p-1.5 rounded-xl shadow-sm">
+              <button
+                type="button"
+                onClick={() => setEventFilter("all")}
+                className={`px-3.5 py-1.5 rounded-lg font-display text-xs font-bold uppercase transition-colors cursor-pointer ${
+                  eventFilter === "all"
+                    ? "bg-[#141A24] text-white"
+                    : "text-[#141A24] hover:bg-[#F6F1E7]"
+                }`}
+              >
+                All Events ({upcomingEvents.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => setEventFilter("online")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-display text-xs font-bold uppercase transition-colors cursor-pointer ${
+                  eventFilter === "online"
+                    ? "bg-[#093060] text-white"
+                    : "text-[#093060] hover:bg-[#093060]/10"
+                }`}
+              >
+                <Radio size={12} className="text-[#ECA445]" /> Online
+              </button>
+              <button
+                type="button"
+                onClick={() => setEventFilter("in-person")}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg font-display text-xs font-bold uppercase transition-colors cursor-pointer ${
+                  eventFilter === "in-person"
+                    ? "bg-[#B31842] text-white"
+                    : "text-[#B31842] hover:bg-[#B31842]/10"
+                }`}
+              >
+                <MapPin size={12} /> Offline / In-Person
+              </button>
             </div>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Event 1: Online AI Club */}
-            <div className="bg-white rounded-2xl border border-[#D1C5B4] overflow-hidden flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300 group">
-              <div>
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#901334]">
-                  <img
-                    src="/assets/events/event_ai_club.png"
-                    alt="OSA AI Club Poster"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-[#093060] text-white font-display text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow flex items-center gap-1">
-                    <Laptop size={12} className="text-[#ECA445]" /> Online Tech Club
-                  </div>
-                  <div className="absolute bottom-3 right-3 bg-[#ECA445] text-[#093060] font-display text-[10px] font-black uppercase px-2 py-0.5 rounded-md shadow">
-                    Bi-Weekly
-                  </div>
-                </div>
+            {filteredEvents.map((ev) => (
+              <div
+                key={ev.id}
+                className="bg-white rounded-2xl border border-[#D1C5B4] overflow-hidden flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300 group"
+              >
+                <div>
+                  {/* Standardized 16:10 Event Thumbnail */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openRegistration(
+                        ev.title,
+                        ev.date,
+                        ev.location,
+                        ev.type,
+                        ev.time,
+                        ev.designer,
+                        ev.image
+                      )
+                    }
+                    className="relative w-full aspect-[16/10] overflow-hidden bg-[#141A24] block text-left cursor-pointer"
+                  >
+                    <img
+                      src={ev.image}
+                      alt={ev.title}
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141A24]/95 via-[#141A24]/40 to-transparent" />
 
-                <div className="p-6 space-y-3">
-                  <h4 className="font-display text-xl font-bold uppercase text-[#141A24] group-hover:text-[#B31842] transition-colors">
-                    OSA AI Club
-                  </h4>
-                  <p className="font-display text-xs font-bold uppercase text-[#093060] flex items-center gap-1.5">
-                    <CalendarDays size={14} className="text-[#B31842]" />
-                    Saturdays · 12:00 PM EST / 9:00 AM PST
-                  </p>
-                  <p className="text-xs text-[#141A24]/80 leading-relaxed font-sans">
-                    Bi-weekly technical discussions on machine learning, generative models, and tech entrepreneurship with fellow Odia professionals across North America.
-                  </p>
-                </div>
-              </div>
+                    <div className="absolute top-3 left-3 flex items-center gap-2">
+                      <span
+                        className={`font-display text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow flex items-center gap-1 ${
+                          ev.type === "online"
+                            ? "bg-[#093060] text-white"
+                            : "bg-[#ECA445] text-[#093060]"
+                        }`}
+                      >
+                        {ev.type === "online" ? <Laptop size={12} /> : <Users size={12} />}
+                        {ev.badge}
+                      </span>
+                    </div>
 
-              <div className="p-6 pt-0 border-t border-[#F6F1E7]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    openRegistration(
-                      "OSA AI Club - Bi-Weekly Virtual Meetup",
-                      "Saturdays · 12:00 PM EST / 9:00 AM PST",
-                      "Virtual (Online Zoom)",
-                      "online"
-                    )
-                  }
-                  className="w-full py-2.5 px-4 bg-[#093060] text-white hover:bg-[#B31842] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
-                >
-                  Register for AI Club <ArrowRight size={13} />
-                </button>
-              </div>
-            </div>
+                    <div className="absolute top-3 right-3 bg-white/95 text-[#141A24] font-display text-[10px] font-black uppercase px-2.5 py-1 rounded-md shadow">
+                      {ev.type === "online" ? "Online" : "Offline"}
+                    </div>
 
-            {/* Event 2: Virtual Cultural Dialogue / Season 1: Session 6 */}
-            <div className="bg-white rounded-2xl border border-[#D1C5B4] overflow-hidden flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300 group">
-              <div>
-                <div className="relative aspect-[4/5] overflow-hidden bg-[#F6F1E7]">
-                  <img
-                    src="/assets/events/event_season1_session6.png"
-                    alt="Season 1: Session 6 Poster"
-                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-[#B31842] text-white font-display text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow flex items-center gap-1">
-                    <Video size={12} className="text-[#ECA445]" /> Virtual Masterclass
-                  </div>
-                  <div className="absolute bottom-3 right-3 bg-[#141A24] text-white font-display text-[10px] font-black uppercase px-2 py-0.5 rounded-md shadow">
-                    May 9, 2026
-                  </div>
-                </div>
+                    {/* Thumbnail Header & Metadata Overlay */}
+                    <div className="absolute bottom-3 left-3 right-3 text-white space-y-0.5">
+                      <p className="font-display text-[10px] font-bold uppercase tracking-wider text-[#ECA445]">
+                        By {ev.designer}
+                      </p>
+                      <h4 className="font-display text-lg font-black uppercase leading-tight text-white">
+                        {ev.title}
+                      </h4>
+                      <p className="font-sans text-[11px] text-white/90">
+                        {ev.date} · {ev.time}
+                      </p>
+                    </div>
+                  </button>
 
-                <div className="p-6 space-y-3">
-                  <h4 className="font-display text-xl font-bold uppercase text-[#141A24] group-hover:text-[#B31842] transition-colors">
-                    Season 1 : Session 6
-                  </h4>
-                  <p className="font-display text-xs font-bold uppercase text-[#093060] flex items-center gap-1.5">
-                    <CalendarDays size={14} className="text-[#B31842]" />
-                    9 AM PST : 11 AM CST : 12:00 PM EST
-                  </p>
-                  <p className="text-xs text-[#141A24]/80 leading-relaxed font-sans">
-                    Keynote lecture and panel discussion featuring distinguished Odia authors and community scholars exploring cultural identity and literary heritage.
-                  </p>
-                </div>
-              </div>
-
-              <div className="p-6 pt-0 border-t border-[#F6F1E7]">
-                <button
-                  type="button"
-                  onClick={() =>
-                    openRegistration(
-                      "Season 1 : Session 6 - Odia Literature & Culture Masterclass",
-                      "May 9, 2026 · 12:00 PM EST",
-                      "Virtual (Online Webinar)",
-                      "online"
-                    )
-                  }
-                  className="w-full py-2.5 px-4 bg-[#B31842] text-white hover:bg-[#901334] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
-                >
-                  Register for Session 6 <ArrowRight size={13} />
-                </button>
-              </div>
-            </div>
-
-            {/* Event 3: Offline Regional Celebrations */}
-            <div className="bg-[#141A24] text-white rounded-2xl border border-white/20 overflow-hidden flex flex-col justify-between shadow-md hover:shadow-xl transition-all duration-300 group">
-              <div>
-                <div className="relative aspect-[4/5] overflow-hidden bg-black">
-                  <img
-                    src="/assets/images/diaspora_fellowship.jpg"
-                    alt="Chapter Cultural Gatherings"
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  />
-                  <div className="absolute top-3 left-3 bg-[#ECA445] text-[#093060] font-display text-[10px] font-black uppercase tracking-wider px-2.5 py-1 rounded-md shadow flex items-center gap-1">
-                    <Users size={12} /> Offline / Regional
-                  </div>
-                  <div className="absolute bottom-3 right-3 bg-[#B31842] text-white font-display text-[10px] font-black uppercase px-2 py-0.5 rounded-md shadow">
-                    15+ Chapters
+                  <div className="p-6 space-y-2.5">
+                    <p className="font-display text-xs font-bold uppercase text-[#093060] flex items-center gap-1.5">
+                      <CalendarDays size={14} className="text-[#B31842] shrink-0" />
+                      {ev.date} · {ev.time}
+                    </p>
+                    <p className="font-display text-xs font-semibold text-[#7E5836] flex items-center gap-1.5">
+                      <MapPin size={14} className="text-[#B31842] shrink-0" />
+                      {ev.location}
+                    </p>
+                    <p className="text-xs text-[#141A24]/80 leading-relaxed font-sans pt-1">
+                      {ev.desc}
+                    </p>
                   </div>
                 </div>
 
-                <div className="p-6 space-y-3">
-                  <h4 className="font-display text-xl font-bold uppercase text-white group-hover:text-[#ECA445] transition-colors">
-                    Chapter Celebrations & Utkal Divas
-                  </h4>
-                  <p className="font-display text-xs font-bold uppercase text-[#ECA445] flex items-center gap-1.5">
-                    <MapPin size={14} className="text-[#ECA445]" />
-                    Local Chapters Across USA & Canada
-                  </p>
-                  <p className="text-xs text-[#F6F1E7]/80 leading-relaxed font-sans">
-                    Connect with your nearest local Odia chapter for regional Utkal Divas, Kumar Purnima, Saraswati Puja, and annual picnics.
-                  </p>
+                <div className="p-6 pt-0 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      openRegistration(
+                        ev.title,
+                        ev.date,
+                        ev.location,
+                        ev.type,
+                        ev.time,
+                        ev.designer,
+                        ev.image
+                      )
+                    }
+                    className={`flex-1 py-2.5 px-4 text-white font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer shadow-sm ${
+                      ev.type === "online"
+                        ? "bg-[#093060] hover:bg-[#B31842]"
+                        : "bg-[#B31842] hover:bg-[#901334]"
+                    }`}
+                  >
+                    {ev.ctaLabel} <ArrowRight size={13} />
+                  </button>
+                  {ev.type === "in-person" && (
+                    <Link
+                      to="/chapters"
+                      className="py-2.5 px-3 border border-[#D1C5B4] text-[#141A24] hover:border-[#B31842] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors"
+                    >
+                      Chapters
+                    </Link>
+                  )}
                 </div>
               </div>
-
-              <div className="p-6 pt-0 border-t border-white/10 flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    openRegistration(
-                      "Regional Chapter Celebrations & Utkal Divas",
-                      "Seasonal 2026 Celebrations",
-                      "Local Chapters Across USA & Canada",
-                      "in-person"
-                    )
-                  }
-                  className="flex-1 py-2.5 px-3 bg-white text-[#141A24] hover:bg-[#ECA445] hover:text-[#093060] font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                >
-                  Register RSVP <ArrowRight size={13} />
-                </button>
-                <Link
-                  to="/chapters"
-                  className="py-2.5 px-3 border border-white/40 text-white hover:bg-white/10 font-display text-xs font-bold uppercase tracking-wider rounded-lg transition-colors"
-                >
-                  Chapters
-                </Link>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </section>
@@ -472,36 +515,37 @@ function HomePage() {
       {/* Decorative Strip: Meghanada Stone Pattern */}
       <PatternBanner motif="pacheri-stone" height={20} />
 
-      {/* 3. VISION, MISSION & PURPOSE (ARTICLE II) - BROUGHT BELOW EVENTS */}
+      {/* 3. VISION, MISSION & PURPOSE (ARTICLE II) - BALANCED ALIGNMENT */}
       <section className="mx-auto max-w-[1480px] px-5 py-20 md:px-10 lg:py-28">
-        <div className="grid lg:grid-cols-[1fr_1.8fr] gap-12 items-start">
+        <div className="grid lg:grid-cols-[1fr_1.6fr] gap-12 items-stretch">
           {/* Left Column: Architectural Branding */}
-          <div className="space-y-6 lg:sticky lg:top-28">
-            <span className="section-kicker text-[#B31842]">Constitution & Creed</span>
-            <h2 className="font-display text-4xl sm:text-5xl font-black uppercase leading-none text-[#141A24]">
-              Vision & <br />
-              <span className="text-[#B31842]">Mission</span>
-            </h2>
-            <p className="font-odia text-lg text-[#7E5836]">
-              ଓଡ଼ିଶା ସମାଜର ଲକ୍ଷ୍ୟ ଓ ମହତ୍ ଉଦ୍ଦେଶ୍ୟ
-            </p>
+          <div className="flex flex-col justify-between space-y-6">
+            <div className="space-y-5">
+              <span className="section-kicker text-[#B31842]">Constitution & Creed</span>
+              <h2 className="font-display text-4xl sm:text-5xl font-black uppercase leading-none text-[#141A24]">
+                Vision &amp; <span className="text-[#B31842]">Mission</span>
+              </h2>
+              <p className="font-odia text-lg text-[#7E5836]">
+                ଓଡ଼ିଶା ସମାଜର ଲକ୍ଷ୍ୟ ଓ ମହତ୍ ଉଦ୍ଦେଶ୍ୟ
+              </p>
 
-            <div className="p-6 bg-[#E2D2BB]/40 border-l-4 border-[#B31842] rounded-r-xl space-y-3">
-              <p className="font-display text-xs font-bold uppercase tracking-wider text-[#093060]">
-                Article II of OSA Constitution
-              </p>
-              <p className="text-sm italic text-[#141A24] leading-relaxed">
-                "The Odisha Society of the Americas is, and shall continue to be, a socio-cultural, volunteer-based not-for-profit organization dedicated to the pursuit of excellence by fostering and propagating Odia culture in North America."
-              </p>
+              <div className="p-6 bg-[#E2D2BB]/40 border-l-4 border-[#B31842] rounded-r-xl space-y-3">
+                <p className="font-display text-xs font-bold uppercase tracking-wider text-[#093060]">
+                  Article II of OSA Constitution
+                </p>
+                <p className="text-sm italic text-[#141A24] leading-relaxed">
+                  "The Odisha Society of the Americas is, and shall continue to be, a socio-cultural, volunteer-based not-for-profit organization dedicated to the pursuit of excellence by fostering and propagating Odia culture in North America."
+                </p>
+              </div>
             </div>
 
             <div className="overflow-hidden rounded-xl border border-[#D1C5B4] shadow-md">
               <img
                 src="/assets/images/konark_wheel.jpg"
                 alt="Konark Sun Temple Stone Carvings"
-                className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700"
+                className="w-full aspect-[16/10] object-cover hover:scale-105 transition-transform duration-700"
               />
-              <div className="bg-[#141A24] text-[#F6F1E7] p-3 text-xs font-display flex justify-between items-center">
+              <div className="bg-[#141A24] text-[#F6F1E7] p-3.5 text-xs font-display flex justify-between items-center">
                 <span>Konark Chakra · The Wheel of Eternity</span>
                 <span className="text-[#ECA445] font-bold">Sun Temple Heritage</span>
               </div>
@@ -747,8 +791,11 @@ function HomePage() {
         onClose={closeRegistration}
         eventTitle={registrationModal.eventTitle}
         eventDate={registrationModal.eventDate}
+        eventTime={registrationModal.eventTime}
         eventLocation={registrationModal.eventLocation}
         eventType={registrationModal.eventType}
+        eventDesigner={registrationModal.eventDesigner}
+        eventImage={registrationModal.eventImage}
       />
     </div>
   );

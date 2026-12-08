@@ -6,8 +6,11 @@ export interface EventRegistrationProps {
   onClose: () => void;
   eventTitle: string;
   eventDate?: string;
+  eventTime?: string;
   eventLocation?: string;
   eventType?: "online" | "in-person" | string;
+  eventDesigner?: string;
+  eventImage?: string;
 }
 
 export const EventRegistrationModal: React.FC<EventRegistrationProps> = ({
@@ -15,8 +18,11 @@ export const EventRegistrationModal: React.FC<EventRegistrationProps> = ({
   onClose,
   eventTitle,
   eventDate = "Upcoming Community Event",
+  eventTime,
   eventLocation = "North America",
   eventType = "online",
+  eventDesigner,
+  eventImage,
 }) => {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -108,29 +114,42 @@ export const EventRegistrationModal: React.FC<EventRegistrationProps> = ({
         {/* Top Decorative Border Banner */}
         <div className="h-2.5 bg-gradient-to-r from-[#B31842] via-[#ECA445] to-[#093060]" />
 
-        {/* Header */}
-        <div className="bg-[#141A24] text-white p-5 md:p-6 flex items-start justify-between gap-4 border-b border-[#ECA445]/30">
-          <div>
+        {/* Header with optional background image */}
+        <div className="relative bg-[#141A24] text-white p-5 md:p-6 flex items-start justify-between gap-4 border-b border-[#ECA445]/30 overflow-hidden">
+          {eventImage && (
+            <img
+              src={eventImage}
+              alt=""
+              className="absolute inset-0 w-full h-full object-cover opacity-25 pointer-events-none"
+            />
+          )}
+          <div className="absolute inset-0 bg-gradient-to-r from-[#141A24]/95 via-[#141A24]/85 to-[#093060]/80 pointer-events-none" />
+          <div className="relative z-10">
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-[#ECA445] text-[#093060] font-display text-[10px] font-black uppercase tracking-wider mb-2">
-              <Sparkles size={12} /> Event Registration Portal
+              <Sparkles size={12} /> {eventType === "online" ? "Online Event" : "In-Person Event"} · Registration
             </div>
             <h3 className="font-display text-xl sm:text-2xl font-black uppercase text-white leading-tight">
               {eventTitle}
             </h3>
-            <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-[#D6E3EC]/90 font-mono">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-2 text-xs text-[#D6E3EC]/90 font-mono">
               <span className="flex items-center gap-1">
-                <CalendarDays size={13} className="text-[#ECA445]" /> {eventDate}
+                <CalendarDays size={13} className="text-[#ECA445]" /> {eventDate}{eventTime ? ` · ${eventTime}` : ""}
               </span>
               <span>·</span>
               <span className="flex items-center gap-1">
                 <MapPin size={13} className="text-[#ECA445]" /> {eventLocation}
               </span>
             </div>
+            {eventDesigner && (
+              <p className="text-[11px] font-display uppercase tracking-wider text-[#ECA445] mt-1.5 font-semibold">
+                Curated / Hosted by: {eventDesigner}
+              </p>
+            )}
           </div>
 
           <button
             onClick={resetAndClose}
-            className="text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors"
+            className="relative z-10 text-white/70 hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
             aria-label="Close registration"
           >
             <X size={20} />
@@ -177,10 +196,20 @@ export const EventRegistrationModal: React.FC<EventRegistrationProps> = ({
               </div>
 
               <p className="text-[11px] text-[#6D737A] italic">
-                * An email confirmation and schedule details will be dispatched to your inbox shortly.
+                * Your registration has been recorded and an email dispatch has been queued for the OSA Event Coordinator.
               </p>
 
-              <div className="pt-2">
+              <div className="pt-2 flex flex-col gap-2.5 items-center">
+                <a
+                  href={`mailto:events@odishasociety.org?subject=${encodeURIComponent(
+                    `Event Registration: ${eventTitle}`
+                  )}&body=${encodeURIComponent(
+                    `Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nAttendees: ${attendees}\nChapter: ${chapter || "General"}\nEvent: ${eventTitle} (${eventDate})`
+                  )}`}
+                  className="btn-outline w-full max-w-xs py-2.5 text-xs uppercase"
+                >
+                  <Mail size={14} /> Send Direct Email Copy
+                </a>
                 <button
                   onClick={resetAndClose}
                   className="btn-primary w-full max-w-xs mx-auto py-3 text-xs uppercase"

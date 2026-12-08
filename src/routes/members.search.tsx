@@ -386,9 +386,13 @@ export function MemberSearchPage() {
                     >
                       {/* Name Column */}
                       <td className="py-4 px-5">
-                        <div className="font-display font-bold text-sm text-[#141A24]">
+                        <Link
+                          to="/members/$memberId"
+                          params={{ memberId: member.id }}
+                          className="font-display font-bold text-sm text-[#141A24] hover:text-[#B31842] hover:underline block"
+                        >
                           {member.name}
-                        </div>
+                        </Link>
                         {member.title && (
                           <span className="inline-block text-[11px] font-display font-semibold uppercase text-[#B31842] mt-0.5">
                             {member.title}
@@ -442,12 +446,21 @@ export function MemberSearchPage() {
 
                       {/* Actions Column */}
                       <td className="py-4 px-5 text-right">
-                        <button
-                          onClick={() => setSelectedRecipient(member)}
-                          className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#141A24] hover:bg-[#141A24] hover:text-white rounded-lg font-display text-xs font-bold uppercase transition-all duration-150 shadow-sm"
-                        >
-                          <Send size={12} /> Send Message
-                        </button>
+                        <div className="inline-flex items-center gap-2">
+                          <Link
+                            to="/members/$memberId"
+                            params={{ memberId: member.id }}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#F6F1E7] border border-[#D1C5B4] hover:border-[#B31842] text-[#141A24] rounded-lg font-display text-xs font-bold uppercase transition-all duration-150"
+                          >
+                            Details
+                          </Link>
+                          <button
+                            onClick={() => setSelectedRecipient(member)}
+                            className="inline-flex items-center gap-1 px-3 py-1.5 border border-[#141A24] hover:bg-[#141A24] hover:text-white rounded-lg font-display text-xs font-bold uppercase transition-all duration-150 shadow-sm"
+                          >
+                            <Send size={12} /> Message
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -468,9 +481,13 @@ export function MemberSearchPage() {
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h4 className="font-display text-lg font-bold uppercase text-[#141A24]">
+                      <Link
+                        to="/members/$memberId"
+                        params={{ memberId: member.id }}
+                        className="font-display text-lg font-bold uppercase text-[#141A24] hover:text-[#B31842] hover:underline block"
+                      >
                         {member.name}
-                      </h4>
+                      </Link>
                       {member.title && (
                         <p className="text-xs font-display font-bold uppercase text-[#B31842]">
                           {member.title}
@@ -509,16 +526,25 @@ export function MemberSearchPage() {
                   )}
                 </div>
 
-                <div className="pt-3 border-t border-[#D1C5B4]/50 flex items-center justify-between">
+                <div className="pt-3 border-t border-[#D1C5B4]/50 flex items-center justify-between gap-2">
                   <span className="text-[11px] font-mono text-[#6D737A]">
-                    Member since {member.memberSince.slice(0, 4)}
+                    Since {member.memberSince.slice(0, 4)}
                   </span>
-                  <button
-                    onClick={() => setSelectedRecipient(member)}
-                    className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#B31842] text-white hover:bg-[#901334] rounded-lg font-display text-xs font-bold uppercase transition-colors shadow-sm"
-                  >
-                    <Send size={12} /> Send Message
-                  </button>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      to="/members/$memberId"
+                      params={{ memberId: member.id }}
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 border border-[#D1C5B4] hover:border-[#B31842] text-[#141A24] rounded-lg font-display text-xs font-bold uppercase transition-colors"
+                    >
+                      Details
+                    </Link>
+                    <button
+                      onClick={() => setSelectedRecipient(member)}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#B31842] text-white hover:bg-[#901334] rounded-lg font-display text-xs font-bold uppercase transition-colors shadow-sm"
+                    >
+                      <Send size={12} /> Message
+                    </button>
+                  </div>
                 </div>
               </div>
             ))}

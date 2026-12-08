@@ -68,6 +68,144 @@
   --ring: #B31842;
 }
 
+.dark {
+  --background: #0F141D;
+  --foreground: #F6F1E7;
+  --card: #18202C;
+  --card-foreground: #F6F1E7;
+  --primary: #B31842;
+  --primary-foreground: #FFFFFF;
+  --secondary: #222D3D;
+  --secondary-foreground: #F6F1E7;
+  --muted: #1E2837;
+  --muted-foreground: #A0AAB8;
+  --accent: #ECA445;
+  --accent-foreground: #093060;
+  --border: #2B3648;
+  --input: #2B3648;
+  --ring: #ECA445;
+}
+
+/* Minimal-change Dark Theme surface & text harmonization */
+.dark body,
+.dark html {
+  background-color: #0F141D;
+  color: #F6F1E7;
+}
+
+.dark .bg-\[\#F6F1E7\] {
+  background-color: #0F141D !important;
+}
+
+.dark .bg-\[\#F6F1E7\]\/95 {
+  background-color: rgba(15, 20, 29, 0.95) !important;
+}
+
+.dark .bg-\[\#F6F1E7\]\/50 {
+  background-color: rgba(24, 32, 44, 0.7) !important;
+}
+
+.dark .bg-white {
+  background-color: #18202C !important;
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(24, 32, 44, 0.92) !important;
+}
+
+.dark .text-\[\#141A24\] {
+  color: #F6F1E7 !important;
+}
+
+.dark .text-\[\#141A24\]\/90 {
+  color: rgba(246, 241, 231, 0.92) !important;
+}
+
+.dark .text-\[\#141A24\]\/85 {
+  color: rgba(246, 241, 231, 0.85) !important;
+}
+
+.dark .text-\[\#141A24\]\/80 {
+  color: rgba(246, 241, 231, 0.82) !important;
+}
+
+.dark .text-\[\#6D737A\] {
+  color: #A0AAB8 !important;
+}
+
+.dark .text-\[\#093060\] {
+  color: #7BB0E8 !important;
+}
+
+.dark .border-\[\#D1C5B4\],
+.dark .border-\[\#D1C5B4\]\/60,
+.dark .border-\[\#141A24\] {
+  border-color: #2B3648 !important;
+}
+
+.dark .meghanada-card {
+  background: #18202C;
+  border-color: #2B3648;
+}
+
+.dark .btn-outline {
+  border-color: #F6F1E7;
+  color: #F6F1E7;
+}
+
+.dark .btn-outline:hover,
+.dark .btn-outline:focus-visible {
+  background-color: #ECA445 !important;
+  color: #093060 !important;
+  border-color: #ECA445 !important;
+}
+
+.dark .btn-outline:hover *,
+.dark .btn-outline:focus-visible * {
+  color: #093060 !important;
+}
+
+.dark .btn-outline-blue {
+  border-color: #7BB0E8;
+  color: #7BB0E8;
+}
+
+.dark .btn-outline-blue:hover,
+.dark .btn-outline-blue:focus-visible {
+  background-color: #7BB0E8 !important;
+  color: #0F141D !important;
+  border-color: #7BB0E8 !important;
+}
+
+.dark .btn-outline-blue:hover *,
+.dark .btn-outline-blue:focus-visible * {
+  color: #0F141D !important;
+}
+
+/* Respectful Falling Flowers Animation for Obituary */
+@keyframes petal-fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.75;
+  }
+  90% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateY(105vh) translateX(48px) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.animate-petal-fall {
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
 * {
   box-sizing: border-box;
 }

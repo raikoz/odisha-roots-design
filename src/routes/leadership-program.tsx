@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import React, { useState } from "react";
 import { PatternBanner } from "../components/PatternBanner";
-import { History, Award, CheckCircle2, ChevronRight } from "lucide-react";
+import { Award, MapPin, Calendar } from "lucide-react";
 
 export const Route = createFileRoute("/leadership-program")({
   head: () => ({
@@ -17,23 +18,27 @@ export const Route = createFileRoute("/leadership-program")({
 });
 
 const pastPresidents = [
-  { term: "2023-2025", name: "Sushant Satpathy", location: "Washington DC", convention: "Dallas / Atlantic City" },
-  { term: "2021-2023", name: "Gyan Ranjan Mohanty", location: "Detroit, MI", convention: "Charlotte / Chicago" },
-  { term: "2019-2021", name: "Kuku Das", location: "San Jose, CA", convention: "Virtual / Atlantic City" },
-  { term: "2017-2019", name: "Lalatendu Mohanty", location: "Chicago, IL", convention: "Dearborn / Atlantic City" },
-  { term: "2015-2017", name: "Sushmita Rajhans", location: "Columbus, OH", convention: "Salt Lake City / Rhode Island" },
-  { term: "2013-2015", name: "Sikhanda Satapathy", location: "Austin, TX", convention: "Columbus / Washington DC" },
-  { term: "2011-2013", name: "Annapurna Pandey", location: "Santa Cruz, CA", convention: "Seattle / Chicago" },
-  { term: "2009-2011", name: "Dhirendra Kar", location: "Raleigh, NC", convention: "New Jersey / Detroit" },
-  { term: "2007-2009", name: "Brundaban Patra", location: "Maryland", convention: "Toronto / Chicago" },
-  { term: "2005-2007", name: "Bijoy K. Misra", location: "Boston, MA", convention: "Houston / Dallas" },
-  { term: "2003-2005", name: "Prasanta K. Behera", location: "Texas", convention: "Washington DC / Nashville" },
-  { term: "2001-2003", name: "Sita K. Dash", location: "Minnesota", convention: "Chicago / New Jersey" },
-  { term: "1999-2001", name: "Gopal K. Mohapatra", location: "Pennsylvania", convention: "Cleveland / Toronto" },
-  { term: "1969-1971", name: "Dr. Bhabagrahi Misra", location: "Founding Era", convention: "Inaugural Convention, 1969" },
+  { term: "2023-2025", name: "Sushant Satpathy", location: "Washington DC", convention: "Dallas / Atlantic City", era: "recent" },
+  { term: "2021-2023", name: "Gyan Ranjan Mohanty", location: "Detroit, MI", convention: "Charlotte / Chicago", era: "recent" },
+  { term: "2019-2021", name: "Kuku Das", location: "San Jose, CA", convention: "Virtual / Atlantic City", era: "recent" },
+  { term: "2017-2019", name: "Lalatendu Mohanty", location: "Chicago, IL", convention: "Dearborn / Atlantic City", era: "recent" },
+  { term: "2015-2017", name: "Sushmita Rajhans", location: "Columbus, OH", convention: "Salt Lake City / Rhode Island", era: "recent" },
+  { term: "2013-2015", name: "Sikhanda Satapathy", location: "Austin, TX", convention: "Columbus / Washington DC", era: "growth" },
+  { term: "2011-2013", name: "Annapurna Pandey", location: "Santa Cruz, CA", convention: "Seattle / Chicago", era: "growth" },
+  { term: "2009-2011", name: "Dhirendra Kar", location: "Raleigh, NC", convention: "New Jersey / Detroit", era: "growth" },
+  { term: "2007-2009", name: "Brundaban Patra", location: "Maryland", convention: "Toronto / Chicago", era: "growth" },
+  { term: "2005-2007", name: "Bijoy K. Misra", location: "Boston, MA", convention: "Houston / Dallas", era: "growth" },
+  { term: "2003-2005", name: "Prasanta K. Behera", location: "Texas", convention: "Washington DC / Nashville", era: "growth" },
+  { term: "2001-2003", name: "Sita K. Dash", location: "Minnesota", convention: "Chicago / New Jersey", era: "growth" },
+  { term: "1999-2001", name: "Gopal K. Mohapatra", location: "Pennsylvania", convention: "Cleveland / Toronto", era: "founding" },
+  { term: "1969-1971", name: "Dr. Bhabagrahi Misra", location: "Founding Era", convention: "Inaugural Convention, 1969", era: "founding" },
 ];
 
 function PastLeadershipPage() {
+  const [eraFilter, setEraFilter] = useState<"all" | "recent" | "growth" | "founding">("all");
+
+  const filtered = pastPresidents.filter((p) => eraFilter === "all" || p.era === eraFilter);
+
   return (
     <div className="bg-[#F6F1E7] text-[#141A24]">
       {/* Header Banner */}
@@ -62,39 +67,64 @@ function PastLeadershipPage() {
       <div className="mx-auto max-w-[1480px] px-5 py-16 md:px-10 lg:py-20">
         <div className="grid lg:grid-cols-[2fr_1fr] gap-12 items-start">
           <div>
-            <div className="border-b-2 border-[#141A24] pb-4 mb-8">
-              <h2 className="font-display text-3xl font-bold uppercase text-[#141A24]">
-                Chronological Roll of OSA Presidents
-              </h2>
-              <p className="text-sm text-[#6D737A]">
-                Elected leaders who guided the Society through 57+ annual terms.
-              </p>
+            <div className="border-b border-[#D1C5B4] pb-5 mb-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <h2 className="font-display text-3xl font-bold uppercase text-[#141A24]">
+                  Chronological Roll of OSA Presidents
+                </h2>
+                <p className="text-sm text-[#6D737A] mt-1">
+                  Elected leaders who guided the Society through 57+ annual terms.
+                </p>
+              </div>
+
+              <div className="inline-flex flex-wrap gap-1.5 bg-white border border-[#D1C5B4] p-1 rounded-xl">
+                {[
+                  { key: "all", label: "All Eras" },
+                  { key: "recent", label: "2015–Present" },
+                  { key: "growth", label: "2001–2015" },
+                  { key: "founding", label: "Founding" },
+                ].map((tab) => (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    onClick={() => setEraFilter(tab.key as any)}
+                    className={`px-3 py-1.5 rounded-lg font-display text-xs font-bold uppercase transition-colors cursor-pointer ${
+                      eraFilter === tab.key
+                        ? "bg-[#B31842] text-white"
+                        : "text-[#141A24] hover:bg-[#F6F1E7]"
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className="space-y-3">
-              {pastPresidents.map((p, idx) => (
+            <div className="grid sm:grid-cols-2 gap-4">
+              {filtered.map((p) => (
                 <div
                   key={p.term}
-                  className="bg-white border-2 border-[#D1C5B4] p-5 hover:border-[#B31842] transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-4"
+                  className="bg-white border border-[#D1C5B4] rounded-2xl p-6 hover:border-[#B31842] hover:shadow-md transition-all flex flex-col justify-between gap-4"
                 >
-                  <div className="flex items-center gap-4">
-                    <span className="font-display font-black text-sm px-2.5 py-1 bg-[#141A24] text-white">
-                      {p.term}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-lg font-bold uppercase text-[#141A24]">
-                        {p.name}
-                      </h3>
-                      <p className="text-xs text-[#6D737A]">
-                        Base: {p.location}
-                      </p>
+                  <div className="space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-display font-black text-xs px-3 py-1 rounded-md bg-[#093060] text-[#ECA445]">
+                        {p.term}
+                      </span>
+                      <span className="text-xs text-[#6D737A] flex items-center gap-1">
+                        <MapPin size={12} className="text-[#B31842]" /> {p.location}
+                      </span>
                     </div>
+                    <h3 className="font-display text-xl font-black uppercase text-[#141A24]">
+                      {p.name}
+                    </h3>
                   </div>
-                  <div className="text-right sm:border-l sm:border-[#D1C5B4] sm:pl-6">
-                    <p className="text-xs font-display uppercase tracking-wider text-[#B31842] font-semibold">
-                      Host Conventions
-                    </p>
-                    <p className="text-xs text-[#141A24]/80">{p.convention}</p>
+
+                  <div className="pt-3 border-t border-[#D1C5B4]/50 flex items-center justify-between text-xs">
+                    <span className="font-display uppercase tracking-wider text-[#B31842] font-bold flex items-center gap-1">
+                      <Calendar size={12} /> Conventions:
+                    </span>
+                    <span className="text-[#141A24]/85 font-medium">{p.convention}</span>
                   </div>
                 </div>
               ))}
@@ -103,8 +133,8 @@ function PastLeadershipPage() {
 
           {/* Sidebar */}
           <div className="space-y-6">
-            <div className="bg-white border-2 border-[#141A24] p-6 space-y-4">
-              <h3 className="font-display text-base font-bold uppercase text-[#093060] border-b pb-2">
+            <div className="bg-white border border-[#D1C5B4] rounded-2xl p-6 space-y-4 shadow-sm">
+              <h3 className="font-display text-base font-bold uppercase text-[#093060] border-b border-[#D1C5B4]/60 pb-2">
                 1969 Founding Story
               </h3>
               <p className="text-xs text-[#141A24]/80 leading-relaxed font-sans">
@@ -115,12 +145,12 @@ function PastLeadershipPage() {
               </Link>
             </div>
 
-            <div className="p-6 bg-[#093060] text-white border-2 border-[#141A24] space-y-3">
+            <div className="p-6 bg-[#093060] text-white rounded-2xl shadow-sm space-y-3">
               <Award size={24} className="text-[#ECA445]" />
               <h4 className="font-display text-base font-bold uppercase text-[#ECA445]">
                 OSA Lifetime Achievement Awards
               </h4>
-              <p className="text-xs text-white/80 leading-relaxed">
+              <p className="text-xs text-white/85 leading-relaxed">
                 Every year at the annual convention, OSA honors senior leaders with lifetime contribution and distinguished Odia awards.
               </p>
               <Link to="/activities/awards" className="inline-block text-xs font-display uppercase font-bold text-[#ECA445] underline">
